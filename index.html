@@ -35,6 +35,7 @@
       }
       #descarga,
       #guia,
+      #ajustes,
       #aventura,
       #torneo,
       #extras {
@@ -545,6 +546,25 @@
         font-family: PokemonDS;
         font-size: 12px;
       }
+      /* ===== PESTAÑA AJUSTES RANDOMIZADO ===== */
+      #ajustes p {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      #ajustes a {
+        color: var(--azul);
+      }
+      .ajustes {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .ajustes img {
+        width: 100%;
+        border-radius: 8px;
+      }
     </style>
   </head>
   <body>
@@ -561,6 +581,7 @@
       <button data-ir="torneo">4. Torneo</button>
       <button data-ir="extras">5. Tabla de tipos</button>
       <button data-ir="guia">6. Guía Pokémon BB²</button>
+      <button data-ir="ajustes">7. Ajustes randomizado</button>
     </nav>
 
     <main>
@@ -656,11 +677,6 @@
             para este proyecto. La versión actual es la 1.0.9; las próximas actualizaciones mantendrán la
             compatibilidad con tu partida guardada.
           </p>
-          <p>
-            <b>Nota importante:</b> El randomizador da un falso positivo, puedes descargarlo sin problema, PERO
-            nosotros te damos una partida nueva totalmente randomizada. La primera idea es randomizar todas las
-            partidas de los jugadores y que ninguno tenga que randomizar o arriesgarse a que le entre un virus.
-          </p>
         </div>
 
         <div class="botones">
@@ -670,12 +686,8 @@
           <a class="boton" href="https://melonds.kuribo64.net/downloads.php" target="_blank" rel="noopener"
             >Descargar Emulador</a
           >
-          <a
-            class="boton opcional"
-            href="https://www.brockprojects.net/pokemon/boundless-black-2"
-            target="_blank"
-            rel="noopener"
-            >Descargar Randomizador</a
+          <a class="boton opcional" href="https://pokechampcoach.com/randomizer" target="_blank" rel="noopener"
+            >Randomizador Web</a
           >
         </div>
 
@@ -1253,6 +1265,33 @@
           <summary>Transformaciones</summary>
           <p><a href="https://pokemonboundlessblack2.com/wiki/transformations/" target="_blank" rel="noopener">Megapiedras y formas primigenias</a></p>
         </details>
+      </section>
+
+      <!-- ================= APARTADO 7: AJUSTES RANDOMIZADO ================= -->
+      <section id="ajustes">
+        <h2>PokeChamp Randomizer</h2>
+        <p>
+          Estos son los ajustes que hemos elegido para randomizar <b>Pokémon Boundless Black 2</b>. Todas las partidas
+          usan exactamente los mismos parámetros, así que el reto es igual de justo para todos.
+        </p>
+        <p>
+          Eso sí, cada jugador recibirá su propio juego: la aleatoriedad es distinta en cada partida, aunque los ajustes
+          sean idénticos.
+        </p>
+        <p>
+          ¿Quieres randomizar tu propia partida? Puedes hacerlo con el enlace
+          <a href="https://pokechampcoach.com/randomizer" target="_blank" rel="noopener">Randomizador Web</a> de la
+          pestaña «Descarga». Aquí tienes los ajustes seleccionados:
+        </p>
+        <div class="ajustes">
+          <img src="img/ajustes/pokemon.png" alt="Ajustes de Pokémon: salvajes, iniciales, legendarios, eventos y regalos" loading="lazy" />
+          <img src="img/ajustes/entrenadores.png" alt="Ajustes de entrenadores" loading="lazy" />
+          <img src="img/ajustes/movimientos.png" alt="Ajustes de movimientos" loading="lazy" />
+          <img src="img/ajustes/habilidades.png" alt="Ajustes de habilidades" loading="lazy" />
+          <img src="img/ajustes/objetosytienda.png" alt="Ajustes de objetos y tiendas" loading="lazy" />
+          <img src="img/ajustes/experienciaymo.png" alt="Ajustes de experiencia y MO" loading="lazy" />
+          <img src="img/ajustes/extra.png" alt="Ajustes extra" loading="lazy" />
+        </div>
       </section>
 
     </main>
