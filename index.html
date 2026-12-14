@@ -565,11 +565,195 @@
         width: 100%;
         border-radius: 8px;
       }
+      /* ===== BUSCADOR ===== */
+      .buscador {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 176px;
+        z-index: 3;
+      }
+      .buscador svg {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: #3a4756;
+        pointer-events: none;
+      }
+      .buscador input {
+        width: 100%;
+        padding: 9px 8px 9px 34px;
+        border: 1px solid #c8d0da;
+        border-radius: 8px;
+        background: #fff;
+        color: #1d2430;
+        font-size: 11px;
+      }
+      .buscador input::placeholder {
+        color: #5b6572;
+      }
+      #resultados {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        width: min(380px, 90vw);
+        max-height: 60vh;
+        overflow: auto;
+        background: #fff;
+        color: #1d2430;
+        border: 1px solid #c8d0da;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      }
+      .res {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 12px;
+        border: 0;
+        border-bottom: 1px solid #e3e7ec;
+        border-radius: 0;
+        background: #fff;
+        color: #1d2430;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.35;
+        cursor: pointer;
+      }
+      .res:hover,
+      .res:focus {
+        background: #eef3fb;
+      }
+      .res-sec {
+        display: block;
+        margin-bottom: 2px;
+        font-family: PokemonDS;
+        font-size: 9px;
+        color: #2b5fab;
+      }
+      .res mark {
+        background: #f2c230;
+        color: inherit;
+      }
+      .sin-res {
+        padding: 10px 12px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 14px;
+      }
+      .resaltado {
+        outline: 3px solid #f2c230;
+        background: rgba(242, 194, 48, 0.35);
+      }
+      @media (max-width: 600px) {
+        .buscador {
+          position: relative;
+          left: auto;
+          top: auto;
+          transform: none;
+          width: 100%;
+          margin: 0 auto 12px;
+        }
+      }
+
+      /* ===== IMÁGENES DEL EMULADOR (60 % del ancho) ===== */
+      .ajustes.emulador img {
+        width: 60%;
+        align-self: center;
+      }
+
+      /* ===== ZONAS Y HERRAMIENTAS DE LA GUÍA ===== */
+      #zonas,
+      .herr {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      #zonas h4 {
+        margin: 18px 0 8px;
+        font-family: PokemonDS;
+        font-size: 1rem;
+        color: var(--azul);
+      }
+      ol.zonas {
+        columns: 3 260px;
+        column-gap: 32px;
+        margin: 0;
+        padding-left: 2.2em;
+      }
+      ol.zonas li {
+        break-inside: avoid;
+        margin-bottom: 14px;
+        padding-left: 4px;
+      }
+      .zn {
+        display: block;
+        font-weight: 700;
+        color: #0b5f78;
+      }
+      .ze,
+      .zi {
+        display: block;
+        font-size: 14px;
+      }
+      .ze {
+        color: #5b6572;
+      }
+      .fila-h {
+        display: grid;
+        grid-template-columns: minmax(130px, 30%) 1fr;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid #dfe3e8;
+      }
+      .hn {
+        font-weight: 700;
+      }
+      .hn small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: #5b6572;
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 1px 8px;
+        border-radius: 4px;
+        background: #e9edf2;
+        color: #2d3640;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      @media (max-width: 600px) {
+        .fila-h {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
     </style>
   </head>
   <body>
     <header>
       <img class="logo" src="img/mewtwo.png" alt="Logotipo de Pokémon con Mewtwo" />
+      <div class="buscador no-pdf">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="M15.5 15.5 21 21"></path>
+        </svg>
+        <input id="busqueda" type="search" placeholder="Buscar…" autocomplete="off" aria-label="Buscar en el manual" />
+        <div id="resultados" hidden></div>
+      </div>
       <h1>Manual Randomlocke Multijugador</h1>
       <div>IchiBlade</div>
     </header>
@@ -579,9 +763,9 @@
       <button data-ir="descarga">2. Descarga</button>
       <button data-ir="aventura">3. Aventura</button>
       <button data-ir="torneo">4. Torneo</button>
-      <button data-ir="extras">5. Tabla de tipos</button>
-      <button data-ir="guia">6. Guía Pokémon BB²</button>
-      <button data-ir="ajustes">7. Ajustes Randomizador/Emulador</button>
+      <button data-ir="ajustes">5. Ajustes Randomizador/Emulador</button>
+      <button data-ir="extras">6. Tabla de Tipos</button>
+      <button data-ir="guia">7. Guía Pokémon BB²</button>
     </nav>
 
     <main>
@@ -618,7 +802,7 @@
             Aquí cuentan la estrategia, la suerte y la habilidad. Tu objetivo: sobrevivir a la aventura, superar los
             desafíos y demostrar quién es el mejor.
           </p>
-          <p>¿Estás preparado? ¡Tu leyenda está a punto de comenzar! Lee las reglas antes de salir de Pueblo Paleta.</p>
+          <p>¿Estás preparado? ¡Tu leyenda está a punto de comenzar! Lee las reglas antes de salir de Ciudad Engobe.</p>
         </div>
         <button class="no-pdf" id="atras">Atrás</button>
         <button class="no-pdf" id="siguiente">Siguiente</button>
@@ -639,7 +823,7 @@
             <p>En esta versión se incluye:</p>
             <ul class="incluye">
               <li>
-                <b>Un total de Pokémon:</b> 1,025 Pokémon (de Kanto a Paldea, incluyendo todas las formas regionales de
+                <b>Un total de Pokémon:</b> 1.025 Pokémon (de Kanto a Paldea, incluyendo todas las formas regionales de
                 Alola, Galar, Hisui y Paldea).
               </li>
               <li>
@@ -780,7 +964,7 @@
         </details>
 
         <details>
-          <summary>3. Evoluciones</summary>
+          <summary>4. Evoluciones</summary>
           <ul>
             <li>
               Los Pokémon que evolucionan por intercambio lo harán usando el objeto <b>Cordón Unión</b> (Linking Cord)
@@ -799,8 +983,8 @@
         </details>
 
         <details>
-          <summary>4. Objetos</summary>
-          <h3>4.1 Tienda</h3>
+          <summary>5. Objetos</summary>
+          <h3>5.1 Tienda</h3>
           <p>
             <b>No puedes comprar</b> objetos curativos o de mejora: pociones, aguas, objetos X, potenciadores de
             estadísticas (Hierro, Calcio, Más PP…).
@@ -811,8 +995,8 @@
             <li>Caramelos Raros.</li>
             <li>MT.</li>
             <li>
-              Objetos competitivos, limitados a 1 unidad: si hay varios, o te vuelve a salir en otra tienda, no puedes
-              comprarlo. Este límite no incluye los que encuentres en la aventura.
+              Objetos competitivos, limitados a 1 unidad de cada uno: si el mismo objeto vuelve a salir en otra tienda,
+              no puedes comprarlo de nuevo. Este límite no incluye los que encuentres en la aventura.
               <ul>
                 <li>Ofensivos: Vidasfera, Cinta Elegida, Gafas Elegidas…</li>
                 <li>Defensivos: Restos, Casco Dentado, Baya Zidra…</li>
@@ -822,13 +1006,13 @@
             <li>Mentas que cambian la naturaleza.</li>
             <li>Escamas Corazón para recordar movimientos.</li>
             <li>Cápsulas Habilidad para cambiar la habilidad.</li>
-            <li>Chapas plateadas y doradas para mejorar los IV.</li>
+            <li>Chapas Plateadas y Doradas para mejorar los IV.</li>
           </ul>
           <p>
-            Muchos de estos objetos están muy rotos, pero las tiendas son aleatorias: es difícil que salgan y, si salen,
-            es solo una compra.
+            Muchos de estos objetos son muy poderosos, pero las tiendas son aleatorias: es difícil que salgan y, si
+            salen, solo puedes comprar uno.
           </p>
-          <h3>4.1 Aventura</h3>
+          <h3>5.2 Aventura</h3>
           <ul>
             <li>Puedes usar cualquier objeto que encuentres o te regalen, incluidos los anteriores.</li>
             <li>
@@ -838,7 +1022,7 @@
         </details>
 
         <details>
-          <summary>5. Uso de objetos curativos</summary>
+          <summary>6. Uso de objetos curativos</summary>
           <ul>
             <li>
               Contra rivales (NPC) puedes usar la misma cantidad de objetos curativos que tu rival. Si un líder usa un
@@ -851,7 +1035,7 @@
         </details>
 
         <details>
-          <summary>6. Combates</summary>
+          <summary>7. Combates</summary>
           <ul>
             <li>
               <b>Modo «Fijo» (Set):</b> no puedes cambiar gratis cuando el rival saca otro Pokémon. Cambiar te cuesta un
@@ -859,19 +1043,20 @@
             </li>
             <li>
               <b>Límite de nivel (level cap):</b> no puedes superar el nivel del Pokémon más fuerte del siguiente líder
-              de gimnasio. Si es 27, tus Pokémon deben estar como máximo al 27 justo antes de entrar. Si suben durante
-              el combate, no pasa nada. Si un Pokémon supera el límite, queda bloqueado hasta el siguiente.
+              de gimnasio. Si es 27, tus Pokémon deben estar como máximo en el nivel 27 justo antes de entrar. Si suben
+              durante el combate, no pasa nada. Si un Pokémon supera el límite, queda bloqueado hasta el siguiente
+              límite de nivel.
             </li>
             <li>
-              Si todos tus Pokémon caen en un mismo combate, van a la caja de muertos e intentas formar un nuevo equipo
-              con los del PC.
+              Si todos tus Pokémon caen en un mismo combate, no pasa nada: van a la caja de muertos y formas un nuevo
+              equipo con los del PC.
             </li>
             <li>Si no te queda ningún Pokémon vivo, quedas eliminado.</li>
           </ul>
         </details>
 
         <details open>
-          <summary>7. Legendarios, singulares y pseudolegendarios</summary>
+          <summary>8. Legendarios, singulares y pseudolegendarios</summary>
           <ul>
             <li>Puedes capturar cualquier legendario o singular si es tu primer encuentro de una zona.</li>
             <li>
@@ -928,8 +1113,8 @@
         <details>
           <summary>3. Minitorneos</summary>
           <p>
-            Las restricciones de nivel serán las mismas que en la aventura. ¿Número de Pokémon o categorías?
-            <i>(Por decidir)</i>
+            Las restricciones de nivel serán las mismas que en la aventura. <i>Pendiente de decidir:</i> ¿se jugará con
+            un número fijo de Pokémon o por categorías?
           </p>
         </details>
         <details>
@@ -999,15 +1184,81 @@
             </table>
           </div>
           <p>
-            Quien más puntos acumule tras las 5 rondas será el campeón. Si queremos emoción hasta el final, el quinto
-            torneo puede valer doble.
+            Quien más puntos acumule tras los 5 minitorneos será el campeón. Si queremos emoción hasta el final, el
+            quinto torneo puede valer doble.
+            <i>Con otro número de jugadores, la tabla de puntos se ajustará (pendiente de decidir).</i>
           </p>
         </details>
       </section>
 
-      <!-- ================= APARTADO 5: TABLA DE TIPOS ================= -->
+      <!-- ================= APARTADO 5: AJUSTES RANDOMIZADOR/EMULADOR ================= -->
+      <section id="ajustes">
+        <h2>PokeChamp Randomizer</h2>
+        <p>
+          Estos son los ajustes que hemos elegido para randomizar <b>Pokémon Boundless Black 2</b>. Todas las partidas
+          usan exactamente los mismos parámetros, así que el reto es igual de justo para todos.
+        </p>
+        <p>
+          Eso sí, cada jugador recibirá su propio juego: la aleatoriedad es distinta en cada partida, aunque los ajustes
+          sean idénticos.
+        </p>
+        <p>
+          ¿Quieres randomizar tu propia partida? Puedes hacerlo con el enlace
+          <a href="https://pokechampcoach.com/randomizer" target="_blank" rel="noopener">Randomizador Web</a> de la
+          pestaña «Descarga».
+        </p>
+        <details>
+          <summary>Ajustes recomendados randomizador</summary>
+          <div class="ajustes">
+            <img
+              src="img/ajustes/pokemon.png"
+              alt="Ajustes de Pokémon: salvajes, iniciales, legendarios, eventos y regalos"
+              loading="lazy"
+            />
+            <img src="img/ajustes/entrenadores.png" alt="Ajustes de entrenadores" loading="lazy" />
+            <img src="img/ajustes/movimientos.png" alt="Ajustes de movimientos" loading="lazy" />
+            <img src="img/ajustes/habilidades.png" alt="Ajustes de habilidades" loading="lazy" />
+            <img src="img/ajustes/objetosytienda.png" alt="Ajustes de objetos y tiendas" loading="lazy" />
+            <img src="img/ajustes/experienciaymo.png" alt="Ajustes de experiencia y MO" loading="lazy" />
+            <img src="img/ajustes/extra.png" alt="Ajustes extra" loading="lazy" />
+          </div>
+        </details>
+
+        <details>
+          <summary>Ajustes recomendados emulador</summary>
+          <div class="ajustes emulador">
+            <p>
+              Para cambiar el volumen y configurar los botones del emulador tendrás que irte a la barra superior:
+              <b>Config → Input and hotkeys</b> y <b>Audio Settings</b>.
+            </p>
+            <img src="img/emulador/1.png" alt="Menú de configuración del emulador" loading="lazy" />
+            <p>
+              Esto es una muestra de la combinación de botones que puedes poner en el emulador. También puedes
+              configurar un mando o el móvil.
+            </p>
+            <img src="img/emulador/2.png" alt="Ejemplo de configuración de botones del emulador" loading="lazy" />
+            <p>
+              In-game, nada más empezar nos saldrán 3 opciones de dificultad. Para que todos tengamos la misma,
+              pondremos «Normal».
+            </p>
+            <img src="img/emulador/3.png" alt="Selección de dificultad en el juego" loading="lazy" />
+            <p>
+              In-game, en cuanto nos den las botas, tenemos la opción de tener las botas siempre activas y el repelente
+              infinito. Solo tienes que pulsar el botón Select para acceder al menú.
+            </p>
+            <img src="img/emulador/6.png" alt="Menú de botas siempre activas y repelente infinito" loading="lazy" />
+            <p>
+              Por último, como regla para el Randomlocke tendremos que activar el tipo de combate <b>Fijo</b>. Esto hace
+              que, cuando el rival cambie de Pokémon, no nos pregunte si queremos cambiar, y tengamos que gastar un
+              turno para hacerlo. Se accede desde el menú de Opciones del juego original, pulsando la «Y».
+            </p>
+            <img src="img/emulador/7.png" alt="Opción de combate Fijo en el menú de Opciones" loading="lazy" />
+          </div>
+        </details>
+      </section>
+      <!-- ================= APARTADO 6: TABLA DE TIPOS ================= -->
       <section id="extras">
-        <h2>Tabla de tipos</h2>
+        <h2>Tabla de Tipos</h2>
         <div class="calc">
           <div>
             <h4>Elige los tipos (máx. 2)</h4>
@@ -1017,7 +1268,7 @@
           <div id="dano" aria-live="polite"></div>
         </div>
       </section>
-      <!-- ================= APARTADO 6: GUÍA POKÉMON BB² ================= -->
+      <!-- ================= APARTADO 7: GUÍA POKÉMON BB² ================= -->
       <section id="guia">
         <h2>Guías de juego</h2>
         <p>
@@ -1028,9 +1279,9 @@
 
         <div class="aviso">
           <p>
-            <b>Importante:</b> Pequeño recordatorio de que esta es la guía oficial del juego, pero nosotros estamos
-            jugando la versión randomizada del juego, por lo que ataques, habilidades, Pokémon, objetos de ruta… serán
-            completamente aleatorios. Como <b>RECOMENDACIÓN</b> personal, solo usar la lista de level cap.
+            <b>Importante:</b> Pequeño recordatorio: esta es la guía oficial del juego, pero nosotros jugamos la versión
+            randomizada, así que ataques, habilidades, Pokémon, objetos de ruta… serán completamente aleatorios. Como
+            <b>RECOMENDACIÓN</b> personal, usa solo la lista de level cap (límites de nivel).
           </p>
         </div>
 
@@ -1151,7 +1402,7 @@
                 </tr>
                 <tr>
                   <td>GIMNASIO DE JOHTO 4</td>
-                  <td>Líder Pegaso (Gimnasio de Ciudad Violeta, Johto)</td>
+                  <td>Líder Pegaso (Gimnasio de Ciudad Malva, Johto)</td>
                   <td>Nivel máx. 84</td>
                   <td>Combate individual</td>
                 </tr>
@@ -1221,6 +1472,11 @@
         </details>
 
         <details>
+          <summary>Zonas</summary>
+          <div id="zonas"></div>
+        </details>
+
+        <details>
           <summary>Pokédex</summary>
           <p>
             <a href="https://pokemonboundlessblack2.com/wiki/pokedex/" target="_blank" rel="noopener"
@@ -1281,6 +1537,75 @@
               >Herramientas de exploración</a
             >
           </p>
+          <div class="herr">
+            <div class="fila-h">
+              <div class="hn">DexNav</div>
+              <div>
+                Bianca, después de su lección de captura en la Ruta 19. <span class="tag">En cualquier momento</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Monedero<small>Coin Case</small></div>
+              <div>
+                El portero del Casino secreto de Porcelana (en el callejón frente al Café Sonata), en tu primera visita.
+                <span class="tag">En cualquier momento</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">MO01 Cut<small>HM01 Cut</small></div>
+              <div>Roxie, en el muelle de Hormigón después de su Gimnasio. <span class="tag">2 medallas</span></div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">MO04 Strength<small>HM04 Strength</small></div>
+              <div>
+                Hugh, después del combate contra el Equipo Plasma en las Cloacas Porcelana.
+                <span class="tag">2 medallas</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Piedra Activadora<small>Key Stone</small></div>
+              <div>Colress, después de su combate en la Ruta 4. <span class="tag">3 medallas</span></div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Town Map + HM02</div>
+              <div>
+                Bianca te da la MO02 en la Ruta 5. Con ella en la Mochila, puedes volar desde el Town Map.
+                <span class="tag">3 medallas</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">MO03 Surf<small>HM03 Surf</small></div>
+              <div>Cheren, después de la Fragata Plasma. <span class="tag">5 medallas</span></div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">MO07 Rock Climb<small>HM07 Rock Climb</small></div>
+              <div>
+                N, después de la prueba de campo del Team Flare en el Goldenrod Underground.
+                <span class="tag">Tras ser Campeón</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Clear Bell + Silver Wing</div>
+              <div>
+                Las Chicas Kimono del Teatro de Danza de Ciudad Iris: habla con Zuki con Ho-Oh siguiéndote y vence a las
+                cinco seguidas. <span class="tag">Tras ser Campeón</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Carta Prof. Oak<small>Oak's Letter</small></div>
+              <div>
+                El Profesor Oak, en el mirador de Engobe. Enséñasela al marinero del Liberty Pier para navegar hasta
+                Paraíso Floral. <span class="tag">Tras ser Campeón</span>
+              </div>
+            </div>
+            <div class="fila-h">
+              <div class="hn">Mapa Viejo<small>Old Sea Map</small></div>
+              <div>
+                N, en el regreso del héroe a Pueblo Arcilla. Enséñaselo al marinero del Liberty Pier para navegar hasta
+                Isla Suprema. <span class="tag">Tras ser Campeón</span>
+              </div>
+            </div>
+          </div>
         </details>
 
         <details>
@@ -1320,72 +1645,6 @@
               >Megapiedras y formas primigenias</a
             >
           </p>
-        </details>
-      </section>
-
-      <!-- ================= APARTADO 7: AJUSTES RANDOMIZADO ================= -->
-      <section id="ajustes">
-        <h2>PokeChamp Randomizer</h2>
-        <p>
-          Estos son los ajustes que hemos elegido para randomizar <b>Pokémon Boundless Black 2</b>. Todas las partidas
-          usan exactamente los mismos parámetros, así que el reto es igual de justo para todos.
-        </p>
-        <p>
-          Eso sí, cada jugador recibirá su propio juego: la aleatoriedad es distinta en cada partida, aunque los ajustes
-          sean idénticos.
-        </p>
-        <p>
-          ¿Quieres randomizar tu propia partida? Puedes hacerlo con el enlace
-          <a href="https://pokechampcoach.com/randomizer" target="_blank" rel="noopener">Randomizador Web</a> de la
-          pestaña «Descarga».
-        </p>
-        <details>
-          <summary>Aquí tienes los ajustes seleccionados</summary>
-          <div class="ajustes">
-            <img
-              src="img/ajustes/pokemon.png"
-              alt="Ajustes de Pokémon: salvajes, iniciales, legendarios, eventos y regalos"
-              loading="lazy"
-            />
-            <img src="img/ajustes/entrenadores.png" alt="Ajustes de entrenadores" loading="lazy" />
-            <img src="img/ajustes/movimientos.png" alt="Ajustes de movimientos" loading="lazy" />
-            <img src="img/ajustes/habilidades.png" alt="Ajustes de habilidades" loading="lazy" />
-            <img src="img/ajustes/objetosytienda.png" alt="Ajustes de objetos y tiendas" loading="lazy" />
-            <img src="img/ajustes/experienciaymo.png" alt="Ajustes de experiencia y MO" loading="lazy" />
-            <img src="img/ajustes/extra.png" alt="Ajustes extra" loading="lazy" />
-          </div>
-        </details>
-
-        <details>
-          <summary>Ajustes recomendados emulador</summary>
-          <div class="ajustes">
-            <p>
-              Para cambiar el volumen y configurar los botones del emulador tendrás que irte a la barra superior:
-              <b>Config → Input and hotkeys</b> y <b>Audio Settings</b>.
-            </p>
-            <img src="img/emulador/1.png" alt="Menú de configuración del emulador" loading="lazy" />
-            <p>
-              Esto es una muestra de la combinación de botones que puedes poner en el emulador. También puedes
-              configurar un mando o el móvil.
-            </p>
-            <img src="img/emulador/2.png" alt="Ejemplo de configuración de botones del emulador" loading="lazy" />
-            <p>
-              In-game, nada más empezar nos saldrán 3 opciones de dificultad. Para que todos tengamos la misma,
-              pondremos «Normal».
-            </p>
-            <img src="img/emulador/3.png" alt="Selección de dificultad en el juego" loading="lazy" />
-            <p>
-              In-game, en cuanto nos den las botas, tenemos la opción de tener las botas siempre activas y el repelente
-              infinito. Solo tienes que pulsar el botón Select para acceder al menú.
-            </p>
-            <img src="img/emulador/6.png" alt="Menú de botas siempre activas y repelente infinito" loading="lazy" />
-            <p>
-              Por último, como regla para el Randomlocke tendremos que activar el tipo de combate <b>Fijo</b>. Esto hace
-              que, cuando el rival cambie de Pokémon, no nos pregunte si queremos cambiar, y tengamos que gastar un
-              turno para hacerlo. Se accede desde el menú de Opciones del juego original, pulsando la «Y».
-            </p>
-            <img src="img/emulador/7.png" alt="Opción de combate Fijo en el menú de Opciones" loading="lazy" />
-          </div>
         </details>
       </section>
     </main>
@@ -1672,6 +1931,287 @@
         pintar();
       };
       pintar();
+      const ZONAS = {
+        "Historia de Teselia": `
+Ciudad Engobe|Aspertia City|salvajes, 1 entrenador
+Ruta 19|Route 19|salvajes
+Arboleda Promesa|Pledge Grove|salvajes
+Ruta 20|Route 20|salvajes, 13 entrenadores
+Rancho Ocre|Floccesy Ranch|salvajes, 4 entrenadores
+Pueblo Ocre|Floccesy Town|3 entrenadores
+Escuela de Entrenadores|Trainers' School|3 entrenadores
+Gimnasio de Ciudad Engobe|Aspertia Gym|3 entrenadores
+Polígono Hormigón|Virbank Complex|salvajes, 6 entrenadores
+Ciudad Hormigón|Virbank City|salvajes, 1 entrenador
+Gimnasio de Ciudad Hormigón|Virbank Gym|4 entrenadores
+Pokéwood|Pokéstar Studios|1 entrenador
+Ciudad Porcelana|Castelia City|12 entrenadores
+Cloacas Porcelana|Castelia Sewers|salvajes, 9 entrenadores
+Castelia Park||salvajes
+Pasadizo Ancestral|Relic Passage|salvajes, 10 entrenadores
+Gimnasio de Ciudad Porcelana|Castelia Gym|5 entrenadores
+Ruta 4|Route 4|salvajes, 12 entrenadores
+Zona Desierto|Desert Resort|salvajes, 9 entrenadores
+Castillo Ancestral|Relic Castle|salvajes, 3 entrenadores
+Ciudad Mayólica|Nimbasa City|9 entrenadores
+Ruta 5|Route 5|salvajes, 8 entrenadores
+Ruta 16|Route 16|salvajes, 6 entrenadores
+Bosque Perdidos|Lostlorn Forest|salvajes, 4 entrenadores
+Puente de Fayenza|Driftveil Drawbridge|salvajes
+Gimnasio de Ciudad Mayólica|Nimbasa Gym|6 entrenadores
+Ciudad Fayenza|Driftveil City|3 entrenadores
+Ruta 6|Route 6|salvajes, 9 entrenadores
+Gimnasio de Ciudad Fayenza|Driftveil Gym|8 entrenadores
+Fragata Plasma (Ciudad Fayenza)|Plasma Frigate (Driftveil)|5 entrenadores
+Cueva Electrorroca|Chargestone Cave|salvajes, 13 entrenadores
+Cueva Loza|Mistralton Cave|salvajes, 4 entrenadores
+Estancia Orientación|Guidance Chamber|salvajes
+Ruta 7|Route 7|salvajes, 9 entrenadores
+Torre de los Cielos|Celestial Tower|salvajes, 14 entrenadores
+Gimnasio de Ciudad Loza|Mistralton Gym|7 entrenadores
+Montaña Reversia|Reversal Mountain|salvajes, 15 entrenadores
+Villa Horroris|Strange House|salvajes, 2 entrenadores
+Pueblo Arenisca|Undella Town|salvajes, 3 entrenadores
+Bahía Arenisca|Undella Bay|salvajes, 6 entrenadores
+Ruta 14|Route 14|salvajes, 8 entrenadores
+Gruta Marina|Seaside Cave|salvajes, 9 entrenadores
+Ruta 13|Route 13|salvajes, 11 entrenadores
+Pueblo Ladrillo|Lacunosa Town|3 entrenadores
+Ruta 12|Route 12|salvajes, 3 entrenadores
+Puente Villa|Village Bridge|salvajes, 9 entrenadores
+Ruta 11|Route 11|salvajes, 3 entrenadores
+Ruta 9|Route 9|salvajes, 5 entrenadores
+Centro Comercial|Shopping Mall|3 entrenadores
+Ruta 10|Route 10|salvajes, 7 entrenadores
+Ciudad Marga|Humilau City|salvajes
+Gimnasio de Ciudad Caolín|Opelucid Gym|6 entrenadores
+Ciudad Caolín|Opelucid City|5 entrenadores
+Ruta 21|Route 21|salvajes, 7 entrenadores
+Ruta 22|Route 22|salvajes, 6 entrenadores
+Gimnasio de Ciudad Marga|Humilau Gym|8 entrenadores
+Fragata Plasma (Ruta 21)|Plasma Frigate (Route 21)|7 entrenadores
+Fragata Plasma (Boquete Gigante)|Plasma Frigate (Giant Chasm)|8 entrenadores
+Boquete Gigante|Giant Chasm|salvajes, 2 entrenadores
+Ruta 23|Route 23|salvajes, 12 entrenadores
+Santuario Abundancia|Abundant Shrine|salvajes, 4 entrenadores
+Calle Victoria|Victory Road|salvajes, 26 entrenadores
+Liga Pokémon|Pokémon League|5 entrenadores
+`,
+        "Post-game de Teselia": `
+Liga Pokémon (revancha)|Pokémon League rematch|5 entrenadores
+Palacio de N|N's Castle|1 entrenador
+Ruta 15|Route 15|salvajes, 5 entrenadores
+Puente Progreso|Marvelous Bridge|salvajes
+Bosque Azulejo|Pinwheel Forest|salvajes, 24 entrenadores
+Ruta 3|Route 3|salvajes, 10 entrenadores
+Cueva Manantial|Wellspring Cave|salvajes, 8 entrenadores
+Ciudad Gres|Striaton City|salvajes, 5 entrenadores
+Solar de los Sueños|Dreamyard|salvajes, 11 entrenadores
+Ruta 2|Route 2|salvajes, 6 entrenadores
+Ruta 1|Route 1|salvajes, 7 entrenadores
+Ruta 17|Route 17|salvajes, 6 entrenadores
+Ruta 18|Route 18|salvajes, 8 entrenadores
+Laboratorio Doble P|P2 Laboratory|salvajes, 3 entrenadores
+Pueblo Arcilla|Nuvema Town|2 entrenadores
+Monte Tuerca|Twist Mountain|salvajes, 13 entrenadores
+Sala Iceberg|Iceberg Chamber|salvajes
+Túnel Yakón|Clay Tunnel|salvajes, 9 entrenadores
+Ruinas Subterráneas|Underground Ruins|salvajes
+Sala Pico Roca|Rock Peak Chamber|salvajes
+Sala Hierro|Iron Chamber|salvajes
+Ciudad Teja|Icirrus City|salvajes, 5 entrenadores
+Ruta 8|Route 8|salvajes, 4 entrenadores
+Pantano Teja|Moor of Icirrus|salvajes, 4 entrenadores
+Torre Duodraco|Dragonspiral Tower|salvajes
+Reserva Natural|Nature Preserve|salvajes
+Isla Suprema|Faraway Island|salvajes
+Paraíso Floral|Flower Paradise|salvajes
+Mundo Distorsión|Distortion World|1 entrenador
+Otros lugares|Elsewhere|27 entrenadores
+Ultrafondo|Ultra Deep Sea|1 entrenador
+`,
+        Johto: `
+Ciudad Olivo|Olivine City|salvajes, 2 entrenadores
+Ruta 39|Route 39|salvajes, 4 entrenadores
+Faro Olivo|Olivine Lighthouse|9 entrenadores
+Ruta 40|Route 40|salvajes, 4 entrenadores
+Ruta 41|Route 41|salvajes, 10 entrenadores
+Ciudad Orquídea|Cianwood City|salvajes, 6 entrenadores
+Ruta 47|Route 47|salvajes, 4 entrenadores
+Cueva Acantilado|Cliff Cave|salvajes
+Ruta 48|Route 48|salvajes
+Ruta 38|Route 38|salvajes, 6 entrenadores
+Ciudad Iris|Ecruteak City|salvajes, 16 entrenadores
+Torre Quemada|Burned Tower|salvajes, 2 entrenadores
+Torre Campana|Bell Tower|salvajes, 3 entrenadores
+Ruta 37|Route 37|salvajes, 4 entrenadores
+Ruta 36|Route 36|salvajes, 2 entrenadores
+Ciudad Malva|Violet City|salvajes, 3 entrenadores
+Torre Bellsprout|Sprout Tower|salvajes, 8 entrenadores
+Ruta 31|Route 31|salvajes, 1 entrenador
+Cueva Oscura|Dark Cave|salvajes
+Ruta 30|Route 30|salvajes, 3 entrenadores
+Ruta 29|Route 29|salvajes, 2 entrenadores
+Ruta 32|Route 32|salvajes, 8 entrenadores
+Ruinas Alfa|Ruins of Alph|salvajes, 1 entrenador
+Cueva Unión|Union Cave|salvajes, 12 entrenadores
+Ruta 33|Route 33|salvajes, 1 entrenador
+Pueblo Azalea|Azalea Town|5 entrenadores
+Pozo Slowpoke|Slowpoke Well|salvajes, 3 entrenadores
+Encinar|Ilex Forest|salvajes, 2 entrenadores
+Ruta 34|Route 34|salvajes, 9 entrenadores
+Ruta 35|Route 35|salvajes, 9 entrenadores
+Parque Nacional|National Park|salvajes, 4 entrenadores
+Ciudad Trigal|Goldenrod City|17 entrenadores
+Ruta 42|Route 42|salvajes, 3 entrenadores
+Monte Mortero|Mt. Mortar|salvajes, 4 entrenadores
+Ruta 43|Route 43|salvajes, 6 entrenadores
+Lago de la Furia|Lake of Rage|salvajes, 3 entrenadores
+Pueblo Caoba|Mahogany Town|12 entrenadores
+Ruta 44|Route 44|salvajes, 7 entrenadores
+Ciudad Endrino|Blackthorn City|salvajes, 7 entrenadores
+Guarida Dragón|Dragon's Den|salvajes, 5 entrenadores
+Ruta 45|Route 45|salvajes, 7 entrenadores
+Ruta 46|Route 46|salvajes, 3 entrenadores
+Ruta 27|Route 27|salvajes, 6 entrenadores
+Cataratas Tohjo|Tohjo Falls|salvajes
+Ruta 26|Route 26|salvajes, 6 entrenadores
+Calle Victoria (Johto)|Victory Road (Johto)|salvajes, 1 entrenador
+Ruta 28|Route 28|salvajes
+Monte Plateado|Mt. Silver|salvajes
+Monte Plateado P1|Mt. Silver 1F|salvajes
+Falda Monte Plateado|Mt. Silver Foothills|salvajes
+Monte Plateado Sala A|Mt. Silver Chamber A|salvajes
+Monte Plateado Sala B|Mt. Silver Chamber B|salvajes
+Monte Plateado P3|Mt. Silver 3F|salvajes
+Ladera Monte Plateado|Mt. Silver Slopes|salvajes
+Cueva Monte Plateado|Mt. Silver Cave|salvajes
+Garita del Acantilado|Cliff Edge Gate|salvajes
+Ruta Helada|Ice Path|salvajes
+Islas Remolino|Whirl Islands|salvajes
+Meseta Añil|Indigo Plateau|5 entrenadores
+Cima Monte Plateado|Mt. Silver Summit|1 entrenador
+Ruinas Sinjoh|Sinjoh Ruins|1 entrenador
+`,
+      };
+      for (const [titulo, texto] of Object.entries(ZONAS)) {
+        const filas = texto
+          .trim()
+          .split("\n")
+          .map((l) => l.split("|"));
+        $("#zonas").insertAdjacentHTML(
+          "beforeend",
+          `<h4>${titulo}</h4><ol class="zonas">` +
+            filas
+              .map(
+                ([es, en, info]) =>
+                  `<li><span class="zn">${es}</span>${en ? `<span class="ze">${en}</span>` : ""}<span class="zi">${info}</span></li>`,
+              )
+              .join("") +
+            "</ol>",
+        );
+      }
+
+      // ===== BUSCADOR: primero los títulos, después cualquier texto del manual =====
+      const normalizar = (t) =>
+        t
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      let indice = null;
+      function construirIndice() {
+        const etiquetas = {};
+        $$("nav [data-ir]").forEach((b) => (etiquetas[b.dataset.ir] = b.textContent.trim()));
+        indice = [];
+        $$("main section").forEach((sec) => {
+          sec.querySelectorAll("summary, h2, h3, h4, .ficha, #zonas li, tbody tr, .fila-h, p, li").forEach((el) => {
+            if (el.matches("li") && !el.closest("#zonas") && el.querySelector("li")) return;
+            const copia = el.cloneNode(true);
+            copia.querySelectorAll("*").forEach((x) => x.append(" "));
+            const texto = copia.textContent.replace(/\s+/g, " ").trim();
+            if (!texto) return;
+            const prioridad = el.matches("summary, h2, h3, h4")
+              ? 0
+              : el.matches(".ficha, #zonas li, tr, .fila-h")
+                ? 1
+                : 2;
+            indice.push({
+              el,
+              sec: sec.id,
+              etiqueta: etiquetas[sec.id] || "",
+              texto,
+              norm: normalizar(texto),
+              prioridad,
+            });
+          });
+        });
+      }
+      function cerrarResultados() {
+        $("#resultados").hidden = true;
+      }
+      function irAlResultado(r) {
+        const boton = document.querySelector(`nav [data-ir="${r.sec}"]`);
+        if (boton) boton.click();
+        const frase = r.el.closest(".dialogo p");
+        if (frase) mostrar([...frases].indexOf(frase) - n);
+        for (let d = r.el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+        r.el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        r.el.classList.add("resaltado");
+        setTimeout(() => r.el.classList.remove("resaltado"), 2500);
+        cerrarResultados();
+      }
+      function buscar() {
+        const caja = $("#resultados");
+        const consulta = normalizar($("#busqueda").value).trim();
+        caja.textContent = "";
+        if (consulta.length < 2) return cerrarResultados();
+        if (!indice) construirIndice();
+        const palabras = consulta.split(" ");
+        const encontrados = indice
+          .map((r, i) => ({ r, i }))
+          .filter(({ r }) => palabras.every((w) => r.norm.includes(w)))
+          .sort((a, b) => a.r.prioridad - b.r.prioridad || a.i - b.i)
+          .slice(0, 25)
+          .map(({ r }) => r);
+        if (!encontrados.length) {
+          const vacio = document.createElement("div");
+          vacio.className = "sin-res";
+          vacio.textContent = "No hay resultados.";
+          caja.append(vacio);
+        }
+        encontrados.forEach((r) => {
+          const b = document.createElement("button");
+          b.className = "res";
+          const sec = document.createElement("span");
+          sec.className = "res-sec";
+          sec.textContent = r.etiqueta;
+          const txt = document.createElement("span");
+          const pos = Math.max(0, r.norm.indexOf(palabras[0]));
+          const ini = Math.max(0, pos - 30);
+          const frag = r.texto.slice(ini, ini + 110);
+          const rel = pos - ini;
+          txt.append((ini > 0 ? "…" : "") + frag.slice(0, rel));
+          const marca = document.createElement("mark");
+          marca.textContent = frag.slice(rel, rel + palabras[0].length);
+          txt.append(marca, frag.slice(rel + palabras[0].length) + (ini + 110 < r.texto.length ? "…" : ""));
+          b.append(sec, txt);
+          b.onclick = () => irAlResultado(r);
+          caja.append(b);
+        });
+        caja.hidden = false;
+      }
+      $("#busqueda").addEventListener("input", buscar);
+      $("#busqueda").addEventListener("focus", buscar);
+      $("#busqueda").addEventListener("keydown", (e) => {
+        if (e.key === "Escape") cerrarResultados();
+        if (e.key === "Enter") {
+          const primero = $("#resultados .res");
+          if (primero) primero.click();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".buscador")) cerrarResultados();
+      });
     </script>
   </body>
 </html>
