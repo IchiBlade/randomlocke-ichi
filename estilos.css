@@ -1,0 +1,804 @@
+/* ===== COLORES Y FUENTES ===== */
+@font-face {
+  font-family: PokemonDS;
+  src: url("fonts/pokemon.ttf");
+}
+
+:root {
+  --fondo: #e8eef5;
+  --caja: #fff;
+  --texto: #1d2430;
+  --rojo: #b92d37;
+  --azul: #2b5fab;
+  --amarillo: #f2c230;
+  color-scheme: light;
+}
+
+/* ===== BASE Y FONDO ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texto);
+  font: 14px/1.9 PokemonDS, Verdana, sans-serif;
+  background: linear-gradient(
+      to top,
+      #408880 0%,
+      #589890 14%,
+      #78aca4 22%,
+      #9cc4bc 30%,
+      #c4ded6 38%,
+      #e0f0e8 48%
+    )
+    fixed;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.7rem);
+  line-height: 1.6;
+}
+
+h2 {
+  font-size: 1.2rem;
+  color: var(--azul);
+}
+
+h3 {
+  color: var(--azul);
+}
+
+button,
+input {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 8px 14px;
+  border: 3px solid var(--texto);
+  border-radius: 6px;
+  background: var(--caja);
+  color: var(--texto);
+}
+
+button {
+  cursor: pointer;
+  color: #3850b8;
+}
+
+button.activo {
+  background: var(--amarillo);
+  color: #1d2430;
+}
+
+/* ===== CABECERA Y MEWTWO ===== */
+header {
+  position: relative;
+  background: var(--rojo);
+  color: #fff;
+  text-align: center;
+  padding: 28px 190px;
+  border-bottom: 8px solid #1d2430;
+}
+
+.logo {
+  position: absolute;
+  right: 12px;
+  top: auto;
+  bottom: -40px;
+  height: 170px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== BUSCADOR SUPERIOR IZQUIERDO ===== */
+.buscador {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 220px;
+  z-index: 3;
+}
+
+.buscador svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #3a4756;
+  pointer-events: none;
+}
+
+.buscador input {
+  width: 100%;
+  padding: 9px 10px 9px 34px;
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d2430;
+  font-size: 11px;
+}
+
+.buscador input::placeholder {
+  color: #5b6572;
+}
+
+#resultados {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(380px, 90vw);
+  max-height: 60vh;
+  overflow: auto;
+  background: #fff;
+  color: #1d2430;
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.res {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid #e3e7ec;
+  border-radius: 0;
+  background: #fff;
+  color: #1d2430;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.res:hover,
+.res:focus {
+  background: #eef3fb;
+}
+
+.res-sec {
+  display: block;
+  margin-bottom: 2px;
+  font-family: PokemonDS;
+  font-size: 9px;
+  color: #2b5fab;
+}
+
+.res mark {
+  background: #f2c230;
+  color: inherit;
+}
+
+.sin-res {
+  padding: 10px 12px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.resaltado {
+  outline: 3px solid #f2c230;
+  background: rgba(242, 194, 48, 0.35);
+}
+
+/* ===== NAVEGACIÓN, CONTENEDOR Y DESPLEGABLES ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #e0f0e8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+section {
+  display: none;
+}
+
+section.activo {
+  display: block;
+}
+
+#descarga,
+#guia,
+#ajustes,
+#aventura,
+#torneo,
+#extras {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 10px;
+  padding: 4px 18px;
+}
+
+details,
+.caja {
+  background: var(--caja);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.sub-indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 16px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #c8d0da;
+  border-radius: 8px;
+}
+
+.sub-indice a {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #eef3fb;
+  color: var(--azul);
+  border: 1px solid rgba(43, 95, 171, 0.25);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sub-indice a:hover,
+.sub-indice a:focus {
+  background: var(--azul);
+  color: #fff;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+
+td,
+th {
+  border: 2px solid var(--azul);
+  padding: 4px;
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+/* ===== PRESENTACIÓN ===== */
+#presentacion {
+  max-width: 780px;
+  margin: auto;
+}
+
+#presentacion h2 {
+  text-align: center;
+  color: #3850b8;
+}
+
+.hueco-oak {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.hueco-oak img {
+  height: 420px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.hueco-oak.vacio {
+  height: 260px;
+  width: 200px;
+  margin: 12px auto;
+  align-items: center;
+  text-align: center;
+  border: 3px dashed #1d2430;
+}
+
+.dialogo {
+  border: 4px solid var(--texto);
+  box-shadow: inset 0 0 0 3px var(--azul);
+  min-height: 190px;
+  color: #3850b8;
+}
+
+.dialogo p {
+  display: none;
+}
+
+.dialogo p.activo {
+  display: block;
+}
+
+/* ===== REGLAS AVENTURA, TORNEO Y CARRUSELES ===== */
+:is(#aventura, #torneo) details > :is(p, ul, ol, .tabla) {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.carrusel {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  background: #222;
+  padding-bottom: 6px;
+  border-radius: 8px;
+  scrollbar-color: #3850b8 #d5dbe3;
+}
+
+.carrusel::-webkit-scrollbar {
+  height: 18px;
+}
+
+.carrusel::-webkit-scrollbar-track {
+  background: #d5dbe3;
+  border-radius: 9px;
+}
+
+.carrusel::-webkit-scrollbar-thumb {
+  background: #3850b8;
+  border-radius: 9px;
+  border: 3px solid #d5dbe3;
+  min-width: 60px;
+  cursor: grab;
+}
+
+.carrusel::-webkit-scrollbar-thumb:hover {
+  background: #25388c;
+}
+
+.ficha {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  background: #333;
+  color: #fff;
+}
+
+.foto {
+  height: 170px;
+  background: #606060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #999;
+}
+
+.foto img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.datos {
+  padding: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tipo {
+  display: inline-block;
+  padding: 0 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ===== DESCARGA Y AVISOS ===== */
+.juego {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.juego .caratula {
+  width: 290px;
+  max-width: 100%;
+}
+
+.juego .info {
+  flex: 1 1 320px;
+}
+
+#descarga p,
+#descarga .incluye,
+#descarga .incluye ul {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.aviso {
+  background: #2a2623;
+  color: #e6e1dc;
+  border: 2px solid #e8913a;
+  border-radius: 8px;
+  padding: 4px 16px;
+  margin-top: 20px;
+}
+
+.aviso b,
+.aviso a {
+  color: #f0a85a;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 3px solid var(--texto);
+  border-radius: 6px;
+  background: var(--amarillo);
+  color: #1d2430;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.boton:hover {
+  filter: brightness(1.08);
+}
+
+.boton.opcional {
+  background: #b8bec6;
+  color: #6b7480;
+  border-color: #8b939d;
+}
+
+.capturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.capturas img {
+  width: 100%;
+  border-radius: 6px;
+  border: 3px solid var(--texto);
+}
+
+#descarga .tutorial {
+  margin-top: 70px;
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* ===== AJUSTES RANDOMIZADOR Y EMULADOR ===== */
+#ajustes p,
+#ajustes ul {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+#ajustes a {
+  color: var(--azul);
+}
+
+.ajustes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ajustes img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.ajustes.emulador img {
+  width: 60%;
+  align-self: center;
+}
+
+/* ===== CALCULADORA DE TIPOS ===== */
+.calc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 24px;
+  background: #161412;
+  color: #eee;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 12px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 5px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+#elegir .chip {
+  border: 0;
+  border-radius: 30px;
+  background: #383431;
+  text-align: left;
+  font-size: 12px;
+}
+
+#elegir .chip[aria-pressed="true"] {
+  background: var(--c);
+  border-radius: 6px;
+  outline: 2px solid #fff;
+}
+
+#elegir .chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.icono {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c) center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.icono svg {
+  width: 18px;
+  height: 18px;
+}
+
+#limpiar {
+  background: transparent;
+  color: #eee;
+  border: 1px solid #5a5552;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+#limpiar::before {
+  content: "↺";
+  margin-right: 8px;
+}
+
+#limpiar:hover {
+  background: #383431;
+}
+
+/* ===== GUÍA BB², ZONAS Y HERRAMIENTAS ===== */
+#guia,
+#guia p,
+#guia details > :is(p, .tabla),
+#zonas,
+.herr {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+#guia h2,
+#guia h3,
+#guia summary {
+  font-family: PokemonDS;
+}
+
+#guia h3 {
+  font-size: 1rem;
+}
+
+#guia a {
+  color: var(--azul);
+}
+
+table.niveles {
+  text-align: left;
+  font-size: 15px;
+}
+
+table.niveles th {
+  background: var(--azul);
+  color: #fff;
+  font-family: PokemonDS;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+table.niveles td,
+table.niveles th {
+  padding: 6px 10px;
+}
+
+table.niveles tbody tr:nth-child(even) {
+  background: rgba(43, 95, 171, 0.08);
+}
+
+table.niveles td:first-child {
+  font-family: PokemonDS;
+  font-size: 12px;
+}
+
+#zonas h4 {
+  margin: 18px 0 8px;
+  font-family: PokemonDS;
+  font-size: 1rem;
+  color: var(--azul);
+}
+
+ol.zonas {
+  columns: 3 260px;
+  column-gap: 32px;
+  margin: 0;
+  padding-left: 2.2em;
+}
+
+ol.zonas li {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+.zn {
+  display: block;
+  font-weight: 700;
+  color: #0b5f78;
+}
+
+.ze,
+.zi {
+  display: block;
+  font-size: 14px;
+}
+
+.ze {
+  color: #5b6572;
+}
+
+.fila-h {
+  display: grid;
+  grid-template-columns: minmax(130px, 30%) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dfe3e8;
+}
+
+.hn {
+  font-weight: 700;
+}
+
+.hn small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5b6572;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #e9edf2;
+  color: #2d3640;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ===== RESPONSIVE Y MODO IMPRESIÓN ===== */
+@media (max-width: 600px) {
+  header {
+    padding: 20px 105px 20px 12px;
+  }
+
+  .logo {
+    height: 100px;
+    top: auto;
+    bottom: -22px;
+    right: 4px;
+  }
+
+  .buscador {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    margin: 0 auto 12px;
+  }
+
+  .fila-h {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media print {
+  nav,
+  .no-pdf {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  section,
+  .dialogo p {
+    display: block !important;
+  }
+
+  section {
+    break-before: page;
+  }
+
+  section:first-of-type {
+    break-before: auto;
+  }
+
+  .carrusel {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .ficha {
+    flex-basis: 30%;
+    break-inside: avoid;
+  }
+
+  :root {
+    --fondo: #fff;
+    --caja: #fff;
+    --texto: #000;
+    --azul: #2b5fab;
+  }
+}
