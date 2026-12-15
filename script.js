@@ -12,6 +12,7 @@
    9. Buscador global de la cabecera
    10. Enlaces internos bajo el título (Aventura, Torneo y Guía)
    11. Botón «volver arriba»
+   12. Barra de pestañas en móvil (menú desplegable)
 */
 
 // ======================================================================
@@ -741,4 +742,46 @@ const FLECHA =
   boton.innerHTML = FLECHA;
   boton.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   $("#" + id).append(boton);
+});
+
+// ======================================================================
+// 12. BARRA DE PESTAÑAS EN MÓVIL: menú desplegable «☰»
+// ======================================================================
+
+const barraPestanas = $("body > nav");
+
+// Agrupa los botones en una lista y añade el botón del menú (solo se ve en móvil)
+const listaPestanas = document.createElement("div");
+listaPestanas.className = "lista-pestanas";
+listaPestanas.append(...$$("nav [data-ir]"));
+
+const botonMenu = document.createElement("button");
+botonMenu.type = "button";
+botonMenu.className = "menu-movil";
+botonMenu.setAttribute("aria-label", "Abrir menú de pestañas");
+barraPestanas.append(botonMenu, listaPestanas);
+
+// El botón muestra la pestaña actual
+const etiquetaMenu = () => {
+  botonMenu.textContent = "☰  " + $("nav [data-ir].activo").textContent.trim();
+};
+etiquetaMenu();
+
+const cerrarMenu = () => barraPestanas.classList.remove("abierto");
+botonMenu.onclick = () => barraPestanas.classList.toggle("abierto");
+
+// Al elegir una pestaña, el menú se cierra y se actualiza la etiqueta
+$$("nav [data-ir]").forEach((b) =>
+  b.addEventListener("click", () => {
+    etiquetaMenu();
+    cerrarMenu();
+  }),
+);
+
+// También se cierra al pulsar fuera o con Escape
+document.addEventListener("click", (e) => {
+  if (!barraPestanas.contains(e.target)) cerrarMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") cerrarMenu();
 });

@@ -210,6 +210,75 @@ body > nav {
   background: #e0f0e8;
 }
 
+/* Escritorio: el menú no existe y la lista de pestañas no altera el diseño */
+.menu-movil {
+  display: none;
+}
+
+.lista-pestanas {
+  display: contents;
+}
+
+/* Móvil: un solo botón «☰» que despliega la lista de pestañas */
+@media (max-width: 600px) {
+  body > nav {
+    padding: 6px 8px;
+  }
+
+  .menu-movil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 12px;
+    border-width: 2px;
+    background: var(--amarillo);
+    color: #1d2430;
+    font-size: 14px;
+  }
+
+  .menu-movil::after {
+    content: "▾";
+    margin-left: 12px;
+  }
+
+  nav.abierto .menu-movil::after {
+    content: "▴";
+  }
+
+  .lista-pestanas {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 6px;
+    max-height: calc(100vh - 60px);
+    padding: 8px;
+    overflow-y: auto;
+    background: #e0f0e8;
+    border-bottom: 4px solid #1d2430;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  nav.abierto .lista-pestanas {
+    display: flex;
+  }
+
+  .lista-pestanas button {
+    width: 100%;
+    padding: 8px 12px;
+    border-width: 2px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  details {
+    scroll-margin-top: 70px;
+  }
+}
+
 /* ========================================================================
    7. BUSCADOR GLOBAL (cabecera)
    ======================================================================== */
