@@ -1,8 +1,28 @@
-/* ===== COLORES Y FUENTES ===== */
-@font-face {
-  font-family: PokemonDS;
-  src: url("fonts/pokemon.ttf");
-}
+/* ========================================================================
+   MANUAL RANDOMLOCKE · HOJA DE ESTILOS
+
+   Índice
+   1. Variables y reinicio (colores: cámbialos aquí)
+   2. Fuente propia
+   3. Base: texto, secciones, desplegables y tablas
+   4. Botones y formularios
+   5. Cabecera (título y Mewtwo)
+   6. Barra de pestañas
+   7. Buscador global (cabecera)
+   8. Enlaces internos bajo el título
+   9. Botón «volver arriba»
+   10. Pestaña 1 · Presentación (Profesor Oak)
+   11. Pestaña 2 · Descarga
+   12. Pestañas 3 y 4 · Reglas (Aventura y Torneo) y carruseles
+   13. Pestaña 5 · Ajustes del randomizador y del emulador
+   14. Pestaña 6 · Tabla de tipos (calculadora)
+   15. Pestaña 7 · Guía Pokémon BB²
+   16. Impresión / guardar como PDF
+   ======================================================================== */
+
+/* ========================================================================
+   1. VARIABLES Y REINICIO
+   ======================================================================== */
 
 :root {
   --fondo: #e8eef5;
@@ -14,26 +34,30 @@
   color-scheme: light;
 }
 
-/* ===== BASE Y FONDO ===== */
 * {
   box-sizing: border-box;
 }
 
+/* ========================================================================
+   2. FUENTE PROPIA (guarda el archivo como fonts/pokemon.ttf)
+   ======================================================================== */
+
+@font-face {
+  font-family: PokemonDS;
+  src: url("fonts/pokemon.ttf");
+}
+
+/* ========================================================================
+   3. BASE: texto, secciones, desplegables y tablas
+   ======================================================================== */
+
+/* Fondo: de abajo (oscuro) hacia arriba (claro) */
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--texto);
   font: 14px/1.9 PokemonDS, Verdana, sans-serif;
-  background: linear-gradient(
-      to top,
-      #408880 0%,
-      #589890 14%,
-      #78aca4 22%,
-      #9cc4bc 30%,
-      #c4ded6 38%,
-      #e0f0e8 48%
-    )
-    fixed;
+  background: linear-gradient(to top, #408880 0%, #589890 14%, #78aca4 22%, #9cc4bc 30%, #c4ded6 38%, #e0f0e8 48%) fixed;
 }
 
 h1 {
@@ -50,6 +74,69 @@ h2 {
 h3 {
   color: var(--azul);
 }
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+}
+
+section {
+  display: none;
+}
+
+section.activo {
+  display: block;
+}
+
+/* Páginas con panel blanco translúcido */
+#descarga,
+#guia,
+#ajustes,
+#aventura,
+#torneo,
+#extras {
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 10px;
+  padding: 4px 18px;
+}
+
+details,
+.caja {
+  background: var(--caja);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+
+details {
+  scroll-margin-top: 130px; /* deja sitio a la barra de pestañas al saltar con un enlace */
+}
+
+summary {
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+
+td,
+th {
+  border: 2px solid var(--azul);
+  padding: 4px;
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+/* ========================================================================
+   4. BOTONES Y FORMULARIOS
+   ======================================================================== */
 
 button,
 input {
@@ -72,34 +159,68 @@ button.activo {
   color: #1d2430;
 }
 
-/* ===== CABECERA Y MEWTWO ===== */
+/* ========================================================================
+   5. CABECERA (título y Mewtwo)
+   ======================================================================== */
+
 header {
   position: relative;
   background: var(--rojo);
   color: #fff;
   text-align: center;
-  padding: 28px 190px;
+  padding: 28px 190px 28px 306px; /* izquierda: deja sitio al buscador (14 + 276 + 16) */
   border-bottom: 8px solid #1d2430;
 }
 
-.logo {
+/* Mewtwo: tamaño (height) y cuánto sobresale (bottom) */
+header .logo {
   position: absolute;
   right: 12px;
-  top: auto;
   bottom: -40px;
   height: 170px;
-  z-index: 2;
+  z-index: 6;
   pointer-events: none;
 }
 
-/* ===== BUSCADOR SUPERIOR IZQUIERDO ===== */
+@media (max-width: 600px) {
+  header {
+    padding: 20px 105px 20px 12px;
+  }
+
+  header .logo {
+    right: 4px;
+    bottom: -22px;
+    height: 100px;
+  }
+}
+
+/* ========================================================================
+   6. BARRA DE PESTAÑAS
+   ======================================================================== */
+
+body > nav {
+  position: sticky;
+  top: 0;
+  z-index: 5; /* por encima de las cajas de cada pestaña al hacer scroll */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px;
+  background: #e0f0e8;
+}
+
+/* ========================================================================
+   7. BUSCADOR GLOBAL (cabecera)
+   ======================================================================== */
+
 .buscador {
   position: absolute;
   left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 220px;
-  z-index: 3;
+  width: 276px; /* ancho de la caja; si lo cambias, ajusta el padding-left de header */
+  z-index: 6; /* por encima de la barra de pestañas para que no tape la lista de resultados */
 }
 
 .buscador svg {
@@ -115,7 +236,7 @@ header {
 
 .buscador input {
   width: 100%;
-  padding: 9px 10px 9px 34px;
+  padding: 9px 8px 9px 34px;
   border: 1px solid #c8d0da;
   border-radius: 8px;
   background: #fff;
@@ -127,6 +248,7 @@ header {
   color: #5b6572;
 }
 
+/* Lista de resultados */
 #resultados {
   position: absolute;
   top: calc(100% + 6px);
@@ -181,110 +303,123 @@ header {
   font-size: 14px;
 }
 
+/* Marca el texto al que lleva un resultado */
 .resaltado {
   outline: 3px solid #f2c230;
   background: rgba(242, 194, 48, 0.35);
 }
 
-/* ===== NAVEGACIÓN, CONTENEDOR Y DESPLEGABLES ===== */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  background: #e0f0e8;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  padding: 10px;
+@media (max-width: 600px) {
+  .buscador {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    margin: 0 auto 12px;
+  }
 }
 
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 16px;
-}
+/* ========================================================================
+   8. ENLACES INTERNOS BAJO EL TÍTULO (Aventura, Torneo y Guía)
+   ======================================================================== */
 
-section {
-  display: none;
-}
-
-section.activo {
-  display: block;
-}
-
-#descarga,
-#guia,
-#ajustes,
-#aventura,
-#torneo,
-#extras {
-  background: rgba(255, 255, 255, 0.88);
-  border-radius: 10px;
-  padding: 4px 18px;
-}
-
-details,
-.caja {
-  background: var(--caja);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 12px 0;
-}
-
-summary {
-  cursor: pointer;
-  font-size: 1.15rem;
-}
-
-.sub-indice {
+.subnav {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin: 10px 0 16px;
-  padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid #c8d0da;
-  border-radius: 8px;
 }
 
-.sub-indice a {
+.subnav a {
   display: inline-block;
   padding: 4px 9px;
+  border: 1px solid rgba(43, 95, 171, 0.25);
   border-radius: 6px;
   background: #eef3fb;
   color: var(--azul);
-  border: 1px solid rgba(43, 95, 171, 0.25);
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
 }
 
-.sub-indice a:hover,
-.sub-indice a:focus {
+.subnav a:hover,
+.subnav a:focus {
   background: var(--azul);
   color: #fff;
 }
 
-table {
-  border-collapse: collapse;
-  width: 100%;
-  text-align: center;
+/* ========================================================================
+   9. BOTÓN «VOLVER ARRIBA»
+   ======================================================================== */
+
+/* Pestañas con botón: Descarga, Aventura, Torneo, Ajustes y Guía */
+#descarga,
+#aventura,
+#torneo,
+#ajustes,
+#guia {
+  position: relative;
+  padding-bottom: 60px; /* pantallas estrechas: el botón queda dentro de la caja */
 }
 
-td,
-th {
-  border: 2px solid var(--azul);
-  padding: 4px;
+.subir {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--texto);
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
-.tabla {
-  overflow-x: auto;
+.subir svg {
+  width: 22px;
+  height: 22px;
 }
 
-/* ===== PRESENTACIÓN ===== */
+.subir:hover,
+.subir:focus-visible {
+  background: var(--amarillo);
+  color: var(--texto);
+  transform: translateY(-3px);
+}
+
+/* Pantallas anchas: el botón sale fuera de la caja, en su esquina inferior derecha */
+@media (min-width: 1300px) {
+  #descarga,
+  #aventura,
+  #torneo,
+  #ajustes,
+  #guia {
+    padding-bottom: 4px;
+  }
+
+  .subir {
+    right: -58px;
+    bottom: 0;
+  }
+}
+
+/* ========================================================================
+   10. PESTAÑA 1 · PRESENTACIÓN (Profesor Oak)
+   ======================================================================== */
+
 #presentacion {
   max-width: 780px;
   margin: auto;
@@ -331,83 +466,10 @@ th {
   display: block;
 }
 
-/* ===== REGLAS AVENTURA, TORNEO Y CARRUSELES ===== */
-:is(#aventura, #torneo) details > :is(p, ul, ol, .tabla) {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
-}
+/* ========================================================================
+   11. PESTAÑA 2 · DESCARGA
+   ======================================================================== */
 
-.carrusel {
-  display: flex;
-  gap: 3px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  background: #222;
-  padding-bottom: 6px;
-  border-radius: 8px;
-  scrollbar-color: #3850b8 #d5dbe3;
-}
-
-.carrusel::-webkit-scrollbar {
-  height: 18px;
-}
-
-.carrusel::-webkit-scrollbar-track {
-  background: #d5dbe3;
-  border-radius: 9px;
-}
-
-.carrusel::-webkit-scrollbar-thumb {
-  background: #3850b8;
-  border-radius: 9px;
-  border: 3px solid #d5dbe3;
-  min-width: 60px;
-  cursor: grab;
-}
-
-.carrusel::-webkit-scrollbar-thumb:hover {
-  background: #25388c;
-}
-
-.ficha {
-  flex: 0 0 200px;
-  scroll-snap-align: start;
-  background: #333;
-  color: #fff;
-}
-
-.foto {
-  height: 170px;
-  background: #606060;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  color: #999;
-}
-
-.foto img {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-.datos {
-  padding: 10px;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.tipo {
-  display: inline-block;
-  padding: 0 6px;
-  margin-right: 4px;
-  border-radius: 4px;
-  color: #fff;
-  text-shadow: 0 1px 2px #000;
-}
-
-/* ===== DESCARGA Y AVISOS ===== */
 .juego {
   display: flex;
   flex-wrap: wrap;
@@ -433,12 +495,12 @@ th {
 }
 
 .aviso {
+  margin-top: 20px;
+  padding: 4px 16px;
   background: #2a2623;
   color: #e6e1dc;
   border: 2px solid #e8913a;
   border-radius: 8px;
-  padding: 4px 16px;
-  margin-top: 20px;
 }
 
 .aviso b,
@@ -505,12 +567,106 @@ th {
   border-radius: 8px;
 }
 
-/* ===== AJUSTES RANDOMIZADOR Y EMULADOR ===== */
+/* ========================================================================
+   12. PESTAÑAS 3 y 4 · REGLAS (Aventura y Torneo) Y CARRUSELES
+   ======================================================================== */
+
+/* Letra normal: solo en las descripciones de las reglas */
+:is(#aventura, #torneo) details > :is(p, ul, ol, .tabla) {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Carrusel de Pokémon especiales */
+.carrusel {
+  display: flex;
+  gap: 3px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  background: #222;
+  border-radius: 8px;
+}
+
+/* Barra de desplazamiento del carrusel */
+.carrusel::-webkit-scrollbar {
+  height: 18px;
+}
+
+.carrusel::-webkit-scrollbar-track {
+  background: #d5dbe3;
+  border-radius: 9px;
+}
+
+.carrusel::-webkit-scrollbar-thumb {
+  background: #3850b8;
+  border-radius: 9px;
+  border: 3px solid #d5dbe3;
+  min-width: 60px;
+  cursor: grab;
+}
+
+.carrusel::-webkit-scrollbar-thumb:hover {
+  background: #25388c;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .carrusel {
+    scrollbar-color: #3850b8 #d5dbe3;
+  }
+}
+
+.ficha {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  background: #333;
+  color: #fff;
+}
+
+.foto {
+  height: 170px;
+  background: #606060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #999;
+}
+
+.foto img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.datos {
+  padding: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tipo {
+  display: inline-block;
+  padding: 0 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ========================================================================
+   13. PESTAÑA 5 · AJUSTES DEL RANDOMIZADOR Y DEL EMULADOR
+   ======================================================================== */
+
 #ajustes p,
 #ajustes ul {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
+}
+
+#ajustes ul {
+  margin: 0;
 }
 
 #ajustes a {
@@ -529,20 +685,24 @@ th {
   border-radius: 8px;
 }
 
+/* Imágenes del emulador: 60 % del ancho */
 .ajustes.emulador img {
   width: 60%;
   align-self: center;
 }
 
-/* ===== CALCULADORA DE TIPOS ===== */
+/* ========================================================================
+   14. PESTAÑA 6 · TABLA DE TIPOS (calculadora)
+   ======================================================================== */
+
 .calc {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
   gap: 24px;
+  padding: 16px;
   background: #161412;
   color: #eee;
   border-radius: 10px;
-  padding: 16px;
   font-size: 12px;
 }
 
@@ -583,13 +743,13 @@ th {
 
 .icono {
   flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 26px;
   height: 26px;
   border-radius: 50%;
   background: var(--c) center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: #fff;
 }
 
@@ -598,12 +758,13 @@ th {
   height: 18px;
 }
 
+/* Botón "Borrar selección" */
 #limpiar {
+  padding: 8px 16px;
   background: transparent;
   color: #eee;
   border: 1px solid #5a5552;
   border-radius: 30px;
-  padding: 8px 16px;
   font-size: 12px;
 }
 
@@ -616,12 +777,13 @@ th {
   background: #383431;
 }
 
-/* ===== GUÍA BB², ZONAS Y HERRAMIENTAS ===== */
+/* ========================================================================
+   15. PESTAÑA 7 · GUÍA POKÉMON BB²
+   ======================================================================== */
+
 #guia,
 #guia p,
-#guia details > :is(p, .tabla),
-#zonas,
-.herr {
+#guia details > :is(p, .tabla) {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
@@ -641,6 +803,7 @@ th {
   color: var(--azul);
 }
 
+/* Tabla de niveles */
 table.niveles {
   text-align: left;
   font-size: 15px;
@@ -666,6 +829,14 @@ table.niveles tbody tr:nth-child(even) {
 table.niveles td:first-child {
   font-family: PokemonDS;
   font-size: 12px;
+}
+
+/* Zonas y herramientas */
+#zonas,
+.herr {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 #zonas h4 {
@@ -734,42 +905,33 @@ ol.zonas li {
   white-space: nowrap;
 }
 
-/* ===== RESPONSIVE Y MODO IMPRESIÓN ===== */
 @media (max-width: 600px) {
-  header {
-    padding: 20px 105px 20px 12px;
-  }
-
-  .logo {
-    height: 100px;
-    top: auto;
-    bottom: -22px;
-    right: 4px;
-  }
-
-  .buscador {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    width: 100%;
-    margin: 0 auto 12px;
-  }
-
   .fila-h {
     grid-template-columns: 1fr;
     gap: 4px;
   }
 }
 
+/* ========================================================================
+   16. IMPRESIÓN / GUARDAR COMO PDF
+   ======================================================================== */
+
 @media print {
-  nav,
-  .no-pdf {
-    display: none !important;
+  :root {
+    --fondo: #fff;
+    --caja: #fff;
+    --texto: #000;
+    --azul: #2b5fab;
   }
 
   body {
     background: #fff;
+  }
+
+  nav,
+  .subir,
+  .no-pdf {
+    display: none !important;
   }
 
   section,
@@ -793,12 +955,5 @@ ol.zonas li {
   .ficha {
     flex-basis: 30%;
     break-inside: avoid;
-  }
-
-  :root {
-    --fondo: #fff;
-    --caja: #fff;
-    --texto: #000;
-    --azul: #2b5fab;
   }
 }
