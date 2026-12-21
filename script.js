@@ -1,20 +1,3 @@
-/* Manual Randomlocke · lógica de la página
-
-   Índice
-   1. Utilidades
-   2. Pestañas
-   3. Diálogo del profesor
-   4. Pokémon especiales (datos, carruseles y buscador)
-   5. Formato según el número de jugadores
-   6. Guardar como PDF
-   7. Tabla de tipos (iconos, datos y calculadora)
-   8. Zonas de la guía (datos)
-   9. Buscador global de la cabecera
-   10. Enlaces internos bajo el título (Aventura, Torneo y Guía)
-   11. Botón «volver arriba»
-   12. Barra de pestañas en móvil (menú desplegable)
-*/
-
 // ======================================================================
 // 1. UTILIDADES
 // ======================================================================
